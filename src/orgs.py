@@ -27,29 +27,29 @@ class org:
         self.df = self.df.sort_values('dates')
         
         #Build Monthly Ridership data based on sorted daily data
-        curr_year = self.df.loc[0, 'dates'].year
-        curr_month = self.df.loc[0, 'dates'].month
-        print(f"curr_year {curr_year} curr_month {curr_month}")
+        curr_year = self.df.iloc[0]['dates'].year
+        curr_month = self.df.iloc[0]['dates'].month
         
         for row in self.df.itertuples():
             if curr_month != row.dates.month:
                 if curr_year != row.dates.year:
-                    print(f"curr_year {curr_year} curr_month {curr_month}")
                     Monthly["month"].append(dt.datetime(curr_year, curr_month, 1))
                     Monthly["ridership"].append(rdr_m_cnt)
                     curr_year = row.dates.year
                     curr_month = row.dates.month
                     rdr_m_cnt = 0
+                    rdr_m_cnt += row.ridership
                 else:
                     Monthly["month"].append(dt.datetime(curr_year, curr_month, 1))
                     Monthly["ridership"].append(rdr_m_cnt)
                     curr_month = row.dates.month
                     rdr_m_cnt = 0
+                    rdr_m_cnt += row.ridership
             else:
                 rdr_m_cnt += row.ridership
         
         self.mdf = pd.DataFrame(Monthly)
-        self.mdf = self.mdf.sort_values('month')
+        #self.mdf = self.mdf.sort_values('month')
         
         #Build Yearly Ridership data based on sorted monthly data
         curr_year = self.mdf.loc[0, 'month'].year
@@ -65,7 +65,6 @@ class org:
                 rdr_y_cnt += row.ridership
             
         self.ydf = pd.DataFrame(Yearly)
-        self.ydf = self.ydf.sort_values('year')
         
         
     def printData(self):

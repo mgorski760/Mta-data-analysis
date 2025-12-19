@@ -32,8 +32,8 @@ orgs.append(mta_mn)
 mta_sir = org('Staten Island Railway')
 mta_sir.buildData(cols['Date'], cols['Staten Island Railway: Total Estimated Ridership'])
 
-x, y = orgs[3].getYearlyData()
-# orgs[3].printData()
+x, y = orgs[0].getYearlyData()
+orgs[3].printData()
 plt.plot(x,y, marker="o")
 plt.ticklabel_format(style='plain', axis='y') #set's the y values to non scientific notation
 
