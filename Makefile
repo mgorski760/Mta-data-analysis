@@ -1,3 +1,3 @@
-make run:
-	python3 main.py
+run:
+	python3 ./src/main.py
 
